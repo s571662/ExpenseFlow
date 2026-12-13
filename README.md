@@ -1,39 +1,55 @@
 # ExpenseFlow – Personal Expense Management System
 
-ExpenseFlow is a MERN stack web application for managing personal income and expenses. It provides a dashboard, transaction management, financial reports, and customizable display preferences.
+ExpenseFlow is a personal expense management web application built using the MERN stack. It helps users track income and expenses, manage transactions, and visualize their financial activity through an interactive dashboard and reports.
 
 ## Features
 
-- Dashboard showing total balance, income, and expenses.
-- Add, edit, and delete transactions.
-- Categorize income and expenses.
-- Search and filter transactions.
-- Sort transactions by date.
-- Monthly financial reports and charts.
-- Currency display preferences (USD, EUR, GBP, INR).
-- Light and dark themes.
-- Persistent user preferences.
+- **Dashboard:** View total balance, income, and expenses.
+- **Transaction Management:** Add, edit, and delete transactions.
+- **Categories:** Organize income and expenses by category.
+- **Search and Filters:** Search transactions and filter by type and category.
+- **Sorting:** Sort transactions by date.
+- **Reports:** Visualize monthly income and expenses using charts.
+- **Currency Preferences:** Choose USD, EUR, GBP, or INR for amount display.
+- **Theme Preferences:** Switch between light and dark themes.
+- **Persistent Settings:** Currency and theme preferences remain saved after refreshing.
 
 ## Technology Stack
 
-- **Frontend:** React, Vite, CSS, Axios, Recharts, Lucide React
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB Atlas, Mongoose
-- **API Testing:** Postman
-- **Version Control:** Git and GitHub
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| API Communication | Axios, REST API |
+| Charts | Recharts |
+| Icons | Lucide React |
+| API Testing | Postman |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
 ```text
 ExpenseFlow/
 ├── client/
+│   ├── public/
 │   └── src/
+│       ├── assets/
+│       ├── services/
+│       ├── App.jsx
+│       ├── App.css
+│       ├── index.css
+│       └── main.jsx
 ├── server/
 │   ├── config/
+│   │   └── db.js
 │   ├── controllers/
-│   ├── middleware/
+│   │   └── transactionController.js
 │   ├── models/
+│   │   └── Transaction.js
 │   ├── routes/
+│   │   ├── healthRoutes.js
+│   │   └── transactionRoutes.js
 │   ├── .env.example
 │   └── server.js
 ├── screenshots/
@@ -41,12 +57,32 @@ ExpenseFlow/
 └── README.md
 ```
 
+## Screenshots
+
+### Dashboard
+![ExpenseFlow Dashboard](screenshots/dashboard.png)
+
+### Transactions
+![ExpenseFlow Transactions](screenshots/transactions.png)
+
+### Reports
+![ExpenseFlow Reports](screenshots/reports.png)
+
+### Settings
+![ExpenseFlow Settings](screenshots/settings.png)
+
 ## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or MongoDB connection string
+- Git
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/s571662/ExpenseFlow.git
 cd ExpenseFlow
 ```
 
@@ -59,14 +95,14 @@ npm install
 
 ### 3. Configure environment variables
 
-Create a `.env` file inside the server folder:
+Create a `.env` file inside the `server` directory using `.env.example` as a template.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Use your own MongoDB connection string. Never commit your actual `.env` file.
+Replace the placeholder with your own MongoDB connection string. Never commit your actual `.env` file.
 
 ### 4. Start the backend
 
@@ -74,11 +110,11 @@ Use your own MongoDB connection string. Never commit your actual `.env` file.
 npm run dev
 ```
 
-Backend runs at `http://localhost:5000`.
+Backend URL: `http://localhost:5000`
 
 ### 5. Install frontend dependencies
 
-Open another terminal:
+Open a second terminal:
 
 ```bash
 cd client
@@ -91,55 +127,46 @@ npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`.
+Frontend URL: `http://localhost:5173`
 
 ## API Endpoints
 
+Base URL: `http://localhost:5000/api`
+
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/health` | Check API status |
-| GET | `/api/transactions` | Retrieve transactions |
-| POST | `/api/transactions` | Create transaction |
-| PUT | `/api/transactions/:id` | Update transaction |
-| DELETE | `/api/transactions/:id` | Delete transaction |
+| GET | `/health` | Check API status |
+| GET | `/transactions` | Retrieve all transactions |
+| POST | `/transactions` | Create a transaction |
+| PUT | `/transactions/:id` | Update a transaction |
+| DELETE | `/transactions/:id` | Delete a transaction |
 
-## Screenshots
-
-Add application screenshots in the `screenshots/` folder.
-
-<!-- Add screenshot links after confirming the image files are present. -->
-### Dashboard
-![ExpenseFlow Dashboard](screenshots/dashboard.png)
-
-### Transactions
-![ExpenseFlow Transactions](screenshots/transactions.png)
-
-### Reports
-![ExpenseFlow Reports](screenshots/reports.png)
-
-### Settings
-![ExpenseFlow Settings](screenshots/settings.png)
 ## Testing
 
-- Tested transaction creation, retrieval, updating, and deletion using Postman.
-- Verified MongoDB database connectivity.
-- Tested dashboard calculations and transaction filters.
-- Tested reports and charts.
-- Verified currency and theme preferences persist after refreshing.
-- Successfully built the frontend using `npm run build`.
+The following functionality was tested during development:
+
+- Backend health endpoint.
+- MongoDB database connection.
+- Create, read, update, and delete transaction APIs using Postman.
+- Dashboard balance, income, and expense calculations.
+- Transaction search, filtering, and sorting.
+- Editing and deleting transactions.
+- Monthly reports and charts.
+- Currency and theme preference persistence.
+- Frontend production build using `npm run build`.
 
 ## Limitations
 
 - Authentication and multi-user support are not implemented.
-- Currency preferences change display formatting only; they do not perform exchange-rate conversion.
-- The profile information is currently a demonstration profile.
+- Currency preferences change display formatting only; they do not convert amounts using exchange rates.
+- Profile information is currently a demonstration profile.
 
 ## Future Improvements
 
-- Authentication and authorization.
-- CSV and PDF exports.
+- User authentication and authorization.
+- CSV and PDF report exports.
 - Budget tracking and spending alerts.
-- Automated tests.
+- Automated frontend and backend tests.
 
 ## Developer
 
